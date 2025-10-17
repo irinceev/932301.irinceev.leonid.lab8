@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Task 8</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+        }
+        .container {
+            margin: 8px 0 0 4px;
+        }
+        table {
+            border-collapse: collapse;
+            margin-bottom: 0px;
+        }
+        td {
+            padding: 0;
+        }
+        input[type="text"] {
+            border: 1px solid #808080;
+            width: 200px;
+            font-family: Tahoma, Arial, sans-serif;
+            font-size: 14px;
+            padding: 2px 2px;
+            background: #ffffff;
+        }
+        .control-btn {
+            font-family: Arial;
+            font-size: 13px;
+            width: 24px;
+            height: 20px;
+            background: #eaeaea;
+            border: 1px solid #808080;
+            cursor: pointer;
+            padding: 0;
+        }
+        .btn-add,
+        .btn-save {
+            font-family: Tahoma,sans-serif;
+            font-size: 14px;
+            padding: 2px 8px;
+            background: #eaeaea;
+            border: 1px solid #808080;
+            cursor: pointer; 
+        }
+        .json-output {
+            font-family: "Consolas", "Monaco", monospace;
+            margin-top: 2px;
+            margin-left: 2px;
+            font-size: 13px;
+            border: 1px solid #808080;
+            padding: 2px;
+            background: #fff;
+        }
+        .btn {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            width: 23px;
+            height: 23px;
+            background: #eaeaea;
+            border: 1px solid #808080;
+            cursor: pointer;
+            padding: 0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <table id="main-table"></table>
+    <button class="btn-add" onclick="addRow()">Добавить элемент</button>
+    <br>
+    <button class="btn-save" onclick="save()">Сохранить</button>
+    <pre id="output" style="margin-top:5px;font-size:15px;"></pre>
+    <script>
+        let data = [
+            ['Первый', '123'],
+            ['Второй', '456'],
+            ['Третий', '789'],
+            ['Четвертый', '012']
+        ];
+
+        function render() {
+            let table = document.getElementById('main-table');
+            table.innerHTML = '';
+            for(let i=0;i<data.length;i++) {
+                let tr = document.createElement('tr');
+
+                let td1 = document.createElement('td');
+                let input1 = document.createElement('input');
+                input1.type = 'text';
+                input1.value = data[i][0];
+                input1.oninput = e => { data[i][0] = e.target.value; };
+                td1.appendChild(input1);
+
+                let td2 = document.createElement('td');
+                let input2 = document.createElement('input');
+                input2.type = 'text';
+                input2.value = data[i][1];
+                input2.oninput = e => { data[i][1] = e.target.value; };
+                td2.appendChild(input2);
+
+                let td3 = document.createElement('td');
+                let up = document.createElement('button');
+                up.innerText = '↑';
+                up.className = 'btn';
+                up.onclick = () => { if(i>0){ let t=data[i];data[i]=data[i-1];data[i-1]=t;render(); } };
+                td3.appendChild(up);
+
+                let down = document.createElement('button');
+                down.innerText = '↓';
+                down.className = 'btn';
+                down.onclick = () => { if(i < data.length-1){ let t=data[i];data[i]=data[i+1];data[i+1]=t;render(); } };
+                td3.appendChild(down);
+
+                let del = document.createElement('button');
+                del.innerText = 'x';
+                del.className = 'btn';
+                del.onclick = () => { data.splice(i,1); render(); };
+                td3.appendChild(del);
+
+                tr.appendChild(td1);
+                tr.appendChild(td2);
+                tr.appendChild(td3);
+                table.appendChild(tr);
+            }
+        }
+
+        function addRow() {
+            data.push(['', '']);
+            render();
+        }
+
+        function save() {
+            let obj = {};
+            data.forEach(x => obj[x[0]] = x[1]);
+            document.getElementById('output').textContent = JSON.stringify(obj, null, "");
+        }
+        render();
+    </script>
+</body>
+</html>
